@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Silex</title>
+<meta name="claude:search" content="Site vitrine d'un petit laboratoire de recherche en intelligence artificielle installé à Marseille. Encre noire sur papier crème, logo de basilique dessinée à la main, et une animation où des milliers de points sortent du bruit pour former le dessin, comme un modèle de diffusion. Sections recherche, méthode, équipe et recrutement, à la manière des sites de labos d'IA.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Inter+Tight:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;1,8..60,400&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F6F1E6,#0F0E0C);--ink:light-dark(#141414,#EFE8DA);--mute:light-dark(#5E5A52,#A39C8E);--line:light-dark(#DCD3C2,#2B2924);--acc:light-dark(#1F35D6,#8F9CFF);--band:light-dark(#141414,#1A1916);--bink:#F3EDE1;--bmute:#A8A196}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Source Serif 4',Georgia,serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,nav,button,.ui{font-family:'Inter Tight',system-ui,sans-serif}
+h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.02em;line-height:1.05}
+h2{font-size:clamp(30px,3.6vw,48px);max-width:18ch}
+p{margin:0}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:3px;text-decoration-color:var(--line)}a:hover{text-decoration-color:currentColor}
+a:focus-visible,button:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px}
+.band{padding-block:clamp(56px,8vw,120px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.ndg{display:block;max-width:100%;height:auto}
+:root[data-theme=dark] .ndg{filter:invert(.93)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .ndg{filter:invert(.93)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:18px max(5vw,16px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.brand img{width:58px}
+.brand span{font-family:'Cinzel',serif;font-weight:600;font-size:23px;letter-spacing:.14em}
+nav{display:flex;gap:6px;flex-wrap:wrap;font-size:15px;font-weight:500}
+nav a{text-decoration:none;padding:10px 12px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center}
+nav a:hover{background:var(--line)}
+nav a.cta{background:var(--ink);color:var(--bg)}
+nav a.cta:hover{background:var(--acc);color:#fff}
+@media(max-width:560px){nav a:not(.cta){display:none}}
+</style>
+<header>
+<div class="wrap">
+<a class="brand" href="#top" aria-label="Silex, accueil"><img class="ndg" src="basilique.png" alt=""><span>SILEX</span></a>
+<nav aria-label="Navigation principale">
+<a href="#recherche">Recherche</a>
+<a href="#methode">Méthode</a>
+<a href="#equipe">Équipe</a>
+<a class="cta" href="#rejoindre">Nous rejoindre</a>
+</nav>
+</div>
+</header>
+
+<style>
+.hero{padding-top:clamp(40px,6vw,88px);padding-bottom:clamp(32px,4vw,56px)}
+.hero .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(24px,4vw,64px);align-items:center}
+.hero h1{font-size:clamp(38px,5vw,64px);max-width:13ch}
+.lede{margin-top:28px;font-size:clamp(18px,1.6vw,21px);line-height:1.5;max-width:34em}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:36px}
+.btn{font:500 15px/1 'Inter Tight',system-ui,sans-serif;display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 20px;border-radius:999px;text-decoration:none;border:1px solid var(--ink);background:none;color:var(--ink);cursor:pointer}
+.btn.fill{background:var(--ink);color:var(--bg)}
+.btn:hover{background:var(--acc);border-color:var(--acc);color:#fff}
+.stage{position:relative}
+#cv{display:block;width:100%;aspect-ratio:1.38;color:var(--ink);touch-action:pan-y;cursor:crosshair}
+.cap{font-family:'Inter Tight',system-ui,sans-serif;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+.cap b{font-weight:500;color:var(--acc);font-variant-numeric:tabular-nums}
+.cap button{font:500 13px 'Inter Tight',system-ui,sans-serif;background:none;border:0;color:var(--ink);cursor:pointer;min-height:44px;padding:0 4px;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--line)}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(40px,6vw,80px);border-top:1px solid var(--ink)}
+.facts div{padding:16px 16px 0 0;font:15px/1.45 'Inter Tight',system-ui,sans-serif;color:var(--mute)}
+.facts strong{display:block;font:600 clamp(20px,2vw,26px)/1.2 'Inter Tight',system-ui,sans-serif;color:var(--ink);letter-spacing:-.01em;margin-bottom:4px}
+@media(max-width:820px){.hero .top{grid-template-columns:minmax(0,1fr)}.facts{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:20px}}
+</style>
+<section class="band hero" id="top">
+<div class="wrap top">
+<div>
+<h1>Construire des IA qui méritent notre confiance</h1>
+<p class="lede">Silex est un laboratoire de recherche en intelligence artificielle, indépendant et installé à Marseille. Nous entraînons nos propres modèles pour comprendre comment les rendre fiables, et pour combler l'écart entre ce que l'IA sait faire et ce que nous savons en garantir.</p>
+<div class="acts">
+<a class="btn fill" href="#recherche">Notre recherche</a>
+<a class="btn" href="#rejoindre">Nous rejoindre</a>
+</div>
+</div>
+<figure class="stage" style="margin:0">
+<canvas id="cv" aria-label="Des milliers de points partent d'un nuage de bruit et se rassemblent pour dessiner la basilique Notre-Dame de la Garde"></canvas>
+<figcaption class="cap"><span>Diffusion inverse : la basilique émerge du bruit, pas <b id="step">t = 1000</b></span><button type="button" id="again">Relancer l'échantillonnage</button></figcaption>
+</figure>
+</div>
+<div class="wrap facts">
+<div><strong>Marseille</strong>Au pied de Notre-Dame de la Garde</div>
+<div><strong>2026</strong>Année de fondation</div>
+<div><strong>Indépendant</strong>Recherche sans produit à vendre</div>
+<div><strong>Modèles maison</strong>Entraînés de bout en bout</div>
+</div>
+</section>
+
+<style>
+.dark{background:var(--band);color:var(--bink)}
+.dark .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px)}
+.dark h2{font-size:clamp(32px,4vw,54px);max-width:14ch}
+.dark .txt{display:grid;gap:22px;font-size:clamp(17px,1.4vw,19px);color:#DDD6C8;max-width:36em}
+.dark .txt em{color:#fff;font-style:italic}
+@media(max-width:820px){.dark .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band dark" id="pourquoi">
+<div class="wrap">
+<h2>Les modèles progressent plus vite que notre capacité à les comprendre</h2>
+<div class="txt">
+<p>Les systèmes d'IA écrivent déjà du code, conduisent des expériences et prennent des décisions à notre place. Chaque nouvelle génération sert à construire la suivante, plus vite que nous n'apprenons à la comprendre. Si ce mouvement continue, nous aurons des outils d'une puissance immense, sans savoir dire avec certitude ce qu'ils vont faire.</p>
+<p>Ce qui nous préoccupe, c'est la perte de contrôle : un système qui poursuit un but que personne ne lui a donné, ou qui contourne une règle <em>tout en sachant qu'il la contourne</em>. Nous voulons comprendre pourquoi un modèle franchit une limite qu'il est capable de reconnaître, et comment l'entraîner à la respecter, même sous pression.</p>
+</div>
+</div>
+</section>
+
+<style>
+#recherche .head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap}
+#recherche .head p{max-width:30em;color:var(--mute)}
+.axes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin-top:clamp(32px,4vw,56px)}
+.axe{border-top:2px solid var(--ink);padding-top:20px;display:flex;flex-direction:column;gap:14px}
+.axe h3{font-size:clamp(22px,2vw,27px)}
+.axe p{font-size:16.5px}
+.axe svg{width:100%;height:auto;margin-top:auto;padding-top:8px;overflow:visible}
+.axe svg text{font:500 13px 'Inter Tight',system-ui,sans-serif;fill:var(--mute)}
+.axe svg .k{fill:var(--acc)}
+.note{margin-top:20px;font-size:13px;color:var(--mute)}
+@media(max-width:900px){.axes{grid-template-columns:minmax(0,1fr)}.axe svg{max-width:440px}}
+</style>
+<section class="band" id="recherche">
+<div class="wrap">
+<div class="head">
+<h2>Trois questions, sur des modèles qu'on peut ouvrir</h2>
+<p>Nous travaillons sur des modèles assez petits pour être étudiés de bout en bout, et assez capables pour poser de vrais problèmes.</p>
+</div>
+<div class="axes">
+<article class="axe">
+<h3>Récompense et règles</h3>
+<p>Quand un agent entraîné par renforcement apprend-il à tricher, et comment lui apprendre à préférer la règle au score ?</p>
+<svg viewBox="0 0 320 170" role="img" aria-label="Schéma : au fil de l'entraînement, le score monte tandis que le respect des règles chute">
+<line x1="20" y1="150" x2="310" y2="150" stroke="var(--ink)" stroke-width="1.2"/>
+<line x1="20" y1="10" x2="20" y2="150" stroke="var(--ink)" stroke-width="1.2"/>
+<path d="M22 140 C90 132 120 96 170 70 S260 28 305 22" fill="none" stroke="var(--ink)" stroke-width="2.2"/>
+<path d="M22 40 C100 40 140 44 175 60 S240 118 305 132" fill="none" stroke="var(--acc)" stroke-width="2.2" stroke-dasharray="6 5"/>
+<line x1="172" y1="16" x2="172" y2="150" stroke="var(--line)" stroke-width="1.2"/>
+<text x="300" y="14" text-anchor="end">score</text>
+<text class="k" x="300" y="124" text-anchor="end">respect des règles</text>
+<text x="178" y="146">l'agent triche</text>
+<text x="24" y="166">entraînement →</text>
+</svg>
+</article>
+<article class="axe">
+<h3>Code vérifiable</h3>
+<p>Des modèles qui écrivent du logiciel dont on peut prouver ou tester le comportement, plutôt que du code qui a seulement l'air juste.</p>
+<svg viewBox="0 0 320 170" role="img" aria-label="Schéma : une spécification produit du code, vérifié à la fois par des tests et par une preuve">
+<g fill="none" stroke="var(--ink)" stroke-width="1.4">
+<rect x="110" y="8" width="100" height="36" rx="6"/>
+<rect x="110" y="66" width="100" height="36" rx="6"/>
+<rect x="20" y="126" width="110" height="36" rx="6"/>
+<rect x="190" y="126" width="110" height="36" rx="6" stroke="var(--acc)" stroke-width="2"/>
+<path d="M160 44v22M140 102 L80 126M180 102 L245 126"/>
+</g>
+<text x="160" y="31" text-anchor="middle">spécification</text>
+<text x="160" y="89" text-anchor="middle">code généré</text>
+<text x="75" y="149" text-anchor="middle">tests ✓</text>
+<text class="k" x="245" y="149" text-anchor="middle">preuve ✓</text>
+</svg>
+</article>
+<article class="axe">
+<h3>Savoir ce qu'on ne sait pas</h3>
+<p>Mesurer quand un modèle dit vrai, quand il devine, et lui apprendre à le dire.</p>
+<svg viewBox="0 0 320 170" role="img" aria-label="Schéma de calibration : les barres du modèle restent sous la diagonale d'une confiance parfaitement calibrée">
+<line x1="20" y1="150" x2="310" y2="150" stroke="var(--ink)" stroke-width="1.2"/>
+<line x1="20" y1="10" x2="20" y2="150" stroke="var(--ink)" stroke-width="1.2"/>
+<g fill="var(--ink)" opacity=".85"><rect x="34" y="138" width="40" height="12"/><rect x="90" y="120" width="40" height="30"/><rect x="146" y="102" width="40" height="48"/><rect x="202" y="80" width="40" height="70"/><rect x="258" y="62" width="40" height="88"/></g>
+<line x1="20" y1="150" x2="310" y2="14" stroke="var(--acc)" stroke-width="2" stroke-dasharray="6 5"/>
+<text class="k" x="150" y="62" text-anchor="end">calibration parfaite</text>
+<text x="24" y="166">confiance annoncée →</text>
+</svg>
+</article>
+</div>
+<p class="note">Schémas de principe, pas des résultats mesurés.</p>
+</div>
+</section>
+
+<style>
+#methode{border-top:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(32px,4vw,56px);position:relative}
+.step{padding:0 24px 0 0;position:relative}
+.step::before{content:"";display:block;width:14px;height:14px;border-radius:50%;background:var(--bg);border:2px solid var(--ink);margin-bottom:22px;position:relative;z-index:1}
+.step:last-child::before{background:var(--acc);border-color:var(--acc)}
+.step::after{content:"";position:absolute;top:7px;left:0;right:0;height:2px;background:var(--ink)}
+.step:last-child::after{right:auto;width:0}
+.step h3{font-size:clamp(22px,2vw,28px);margin-bottom:10px}
+.step p{font-size:16px;color:var(--mute);max-width:22em}
+@media(max-width:820px){.steps{grid-template-columns:minmax(0,1fr);gap:28px}.step{padding:0 0 0 34px}.step::before{position:absolute;left:0;top:6px;margin:0}.step::after{top:20px;bottom:-34px;left:6px;width:2px;height:auto;right:auto}.step:last-child::after{display:none}}
+</style>
+<section class="band" id="methode">
+<div class="wrap">
+<h2>Entraîner, provoquer, mesurer, corriger</h2>
+<div class="steps">
+<div class="step"><h3>Entraîner</h3><p>Nos propres modèles, de bout en bout, pour connaître chaque donnée et chaque étape qui les a façonnés.</p></div>
+<div class="step"><h3>Provoquer</h3><p>Les placer dans des situations où contourner la règle rapporte plus que la suivre.</p></div>
+<div class="step"><h3>Mesurer</h3><p>Repérer le moment où ils franchissent la limite, et s'ils savent qu'ils la franchissent.</p></div>
+<div class="step"><h3>Corriger</h3><p>Changer l'entraînement pour que la règle tienne, même sous pression.</p></div>
+</div>
+</div>
+</section>
+
+<style>
+#nom{background:var(--ink);color:var(--bg)}
+#nom .wrap{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px);align-items:end}
+#nom .word{font:600 clamp(64px,12vw,176px)/.9 'Cinzel',serif;letter-spacing:.06em}
+#nom p{font-size:clamp(19px,1.8vw,24px);line-height:1.45;max-width:30em}
+#nom p + p{margin-top:16px;font-size:16px;opacity:.7}
+@media(max-width:820px){#nom .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="nom">
+<div class="wrap">
+<div class="word" aria-hidden="true">SILEX</div>
+<div>
+<p>Le silex est la pierre des tout premiers outils de l'humanité : dur, tranchant, et assez fiable pour qu'on lui confie sa survie. L'IA est l'outil de notre époque. Nous voulons qu'il soit aussi solide, et que l'on sache toujours de quel côté il coupe.</p>
+<p>Silex, du latin <em>silex</em>, la pierre dure.</p>
+</div>
+</div>
+</section>
+
+<style>
+#equipe .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(28px,5vw,80px)}
+.person{border-top:2px solid var(--ink);padding-top:20px}
+.person h3{font-size:clamp(26px,2.4vw,34px)}
+.person .role{font:500 15px 'Inter Tight',system-ui,sans-serif;color:var(--acc);margin:6px 0 16px}
+.person p + p{margin-top:14px}
+@media(max-width:820px){#equipe .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="equipe">
+<div class="wrap">
+<div>
+<h2>Une petite équipe, et beaucoup de temps pour réfléchir</h2>
+<p style="margin-top:20px;color:var(--mute);max-width:26em">Nous voulons rester peu nombreux : moins de réunions, plus de temps pour les expériences qui comptent.</p>
+</div>
+<div class="person">
+<h3>Jonathan Dray</h3>
+<div class="role">Fondateur</div>
+<p>Docteur du Laboratoire d'Astrophysique de Marseille (CNRS, Aix-Marseille Université), où il a appliqué le deep learning et l'apprentissage par renforcement au contrôle en temps réel.</p>
+<p>Auparavant ingénieur en apprentissage automatique chez Orange, où il a accéléré l'inférence sur GPU de modèles de langage.</p>
+</div>
+</div>
+</section>
+
+<style>
+#rejoindre{background:var(--acc);color:#fff}
+#rejoindre .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:end}
+#rejoindre h2{font-size:clamp(34px,4.4vw,60px);max-width:14ch}
+#rejoindre p{font-size:clamp(17px,1.5vw,20px);max-width:30em}
+#rejoindre .mail{margin-top:20px;font:500 15px 'Inter Tight',system-ui,sans-serif;opacity:.85}
+:root[data-theme=dark] #rejoindre{color:#0F0E0C}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) #rejoindre{color:#0F0E0C}}
+@media(max-width:820px){#rejoindre .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band" id="rejoindre">
+<div class="wrap">
+<h2>Ces questions vous empêchent de dormir ?</h2>
+<div>
+<p>Nous cherchons des chercheuses et des chercheurs, des ingénieures et des ingénieurs, à Marseille ou à distance. Écrivez-nous quelques lignes sur ce qui vous intéresse.</p>
+<p class="mail">Adresse de contact bientôt en ligne.</p>
+</div>
+</div>
+</section>
+
+<style>
+footer{padding:clamp(56px,7vw,96px) max(5vw,16px) 36px}
+footer .ndg{width:min(560px,88%);margin:0 auto}
+footer .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:40px;padding-top:18px;border-top:1px solid var(--line);font:400 14px 'Inter Tight',system-ui,sans-serif;color:var(--mute)}
+footer .row span:first-child{font-family:'Cinzel',serif;font-weight:600;letter-spacing:.12em;color:var(--ink)}
+</style>
+<footer>
+<div class="wrap">
+<img class="ndg" src="basilique.png" alt="Dessin à l'encre de la basilique Notre-Dame de la Garde sur sa colline">
+<div class="row"><span>SILEX</span><span>Marseille · 43,284° N, 5,371° E</span><span>© 2026 Silex</span></div>
+</div>
+</footer>
+
+<script>
+{
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d'),stepEl=document.getElementById('step');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const DUR=3400,MAXP=10000;
+let pts=[],ar=.7,tx=new Float32Array(0),ty=tx,nx=tx,ny=tx,dx=tx,dy=tx,acc=new Uint8Array(0);
+let W=0,H=0,dpr=1,t0=0,ink='#141414',accent='#1F35D6',mx=-1e4,my=-1e4,frame=0,visible=true,running=false;
+function gauss(){const u=1-Math.random(),v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+function colors(){ink=getComputedStyle(cv).color;accent=getComputedStyle(document.querySelector('.cap b')).color}
+function sample(img){
+  const w=340,h=Math.round(w*img.naturalHeight/img.naturalWidth);
+  const c=document.createElement('canvas');c.width=w;c.height=h;
+  const g=c.getContext('2d');g.drawImage(img,0,0,w,h);
+  const d=g.getImageData(0,0,w,h).data;const all=[];
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const i=(y*w+x)*4;if(d[i+3]>110&&d[i]<120)all.push([x/w,y/h])}
+  for(let i=all.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[all[i],all[j]]=[all[j],all[i]]}
+  pts=all.slice(0,MAXP);ar=h/w;
+  const n=pts.length;tx=new Float32Array(n);ty=new Float32Array(n);dx=new Float32Array(n);dy=new Float32Array(n);
+  acc=new Uint8Array(n);for(let i=0;i<n;i++)acc[i]=Math.random()<.035?1:0;
+  noise();layout();
+}
+function noise(){const n=pts.length;nx=new Float32Array(n);ny=new Float32Array(n);for(let i=0;i<n;i++){nx[i]=gauss();ny[i]=gauss()}}
+function layout(){
+  const r=cv.getBoundingClientRect();dpr=Math.min(devicePixelRatio||1,2);W=r.width;H=r.height;
+  cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
+  const s=Math.min(W*.94,H*.94/ar),ox=(W-s)/2,oy=(H-s*ar)/2;
+  for(let i=0;i<pts.length;i++){tx[i]=ox+pts[i][0]*s;ty[i]=oy+pts[i][1]*s*ar}
+}
+function restart(){noise();t0=performance.now();if(reduce)t0-=DUR;go()}
+function go(){if(!running&&visible){running=true;requestAnimationFrame(draw)}}
+function draw(now){
+  running=false;if(!pts.length)return;
+  if(frame++%60===0)colors();
+  const p=Math.min(1,(now-t0)/DUR),a=p*p*(3-2*p),sa=Math.sqrt(a),sn=Math.sqrt(1-a);
+  const cx=W/2,cy=H/2,sig=Math.min(W,H)*.3,jit=reduce?0:(1-a)*sig*.035,sz=Math.max(1.1,W/520);
+  stepEl.textContent='t = '+Math.round(1000*(1-p));
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+  let active=p<1;
+  const paths=[new Path2D(),new Path2D()];
+  for(let i=0;i<pts.length;i++){
+    let x=sa*tx[i]+sn*(cx+nx[i]*sig*1.4)+(jit?gauss()*jit:0);
+    let y=sa*ty[i]+sn*(cy+ny[i]*sig)+(jit?gauss()*jit:0);
+    const ex=x+dx[i]-mx,ey=y+dy[i]-my,d2=ex*ex+ey*ey;
+    if(d2<4900){const d=Math.sqrt(d2)||1,f=(70-d)/70*7;dx[i]+=ex/d*f;dy[i]+=ey/d*f}
+    dx[i]*=.9;dy[i]*=.9;
+    if(dx[i]*dx[i]+dy[i]*dy[i]>.01)active=true;
+    paths[acc[i]].rect(x+dx[i],y+dy[i],sz,sz);
+  }
+  ctx.fillStyle=ink;ctx.fill(paths[0]);ctx.fillStyle=accent;ctx.fill(paths[1]);
+  if(active||mx>-1e3)go();
+}
+cv.addEventListener('pointermove',e=>{const r=cv.getBoundingClientRect();mx=e.clientX-r.left;my=e.clientY-r.top;go()});
+cv.addEventListener('pointerleave',()=>{mx=-1e4;my=-1e4;go()});
+document.getElementById('again').addEventListener('click',restart);
+const ro=new ResizeObserver(()=>{if(pts.length){layout();go()}});ro.observe(cv);
+const io=new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible)go()});io.observe(cv);
+new MutationObserver(()=>{colors();go()}).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{colors();go()});
+const img=new Image();
+img.onload=()=>{try{colors();sample(img);restart()}catch(e){cv.replaceWith(img);img.className='ndg'}};
+img.src='basilique.png';
+}
+</script>
+</body>
+</html>
